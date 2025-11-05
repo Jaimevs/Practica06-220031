@@ -41,7 +41,14 @@ class MovieMovieDB {
         overview: json["overview"] ?? '',
         popularity: json["popularity"]?.toDouble(),
         posterPath: json["poster_path"] ?? '',
-        releaseDate: DateTime.parse(json["release_date"]),
+       // releaseDate: DateTime.parse(json["release_date"]),
+       
+       releaseDate:
+        (json["release_date"] != null &&
+            json["release_date"].toString().isNotEmpty)
+        ? DateTime.tryParse(json["release_date"]) ?? DateTime(1900)
+        : DateTime(1900),
+
         title: json["title"],
         video: json["video"],
         voteAverage: json["vote_average"]?.toDouble(),
